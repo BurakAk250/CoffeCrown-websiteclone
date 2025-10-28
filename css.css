@@ -1,0 +1,458 @@
+@font-face {
+  font-family: 'Windsor BT';
+  src: url('Fonts/Windsor\ BT.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+
+
+.navbar-top {
+    background-color: black;
+    color: #dad4b0;
+    height: 50px;
+    line-height: 50px; /* text dikey ortalamak için */
+  text-align: center;
+    font-size: 15px;
+
+    position: fixed;   /* sayfaya sabitle */
+    top: 0;            /* en üstte */
+    left: 0;           /* sol kenara dayalı */
+    width: 100%;       /* tüm ekran genişliği */
+    z-index: 999;      /* diğer içeriklerin üstünde */
+    
+    margin: 0;         /* margin:auto kaldır */
+    padding: 0;        /* padding-top yerine line-height kullandık */
+}
+
+/* Sayfa varsayılan margin/padding'i sıfırlayalım, böylece navbar kenarlara dayalı olur */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Üstteki paragrafın varsayılan margin'ini sıfırla ve yatayda ortala (düzeltme) */
+.navbar-top p {
+  margin: 0;
+  text-align: center;
+}
+
+.navbar {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo sol, menu ortada, ikonlar sağ */
+  /* kenar boşluklarını kaldırıp tam genişlik yapmak için sola/sağa padding 0 */
+  padding: 15px 0;
+  background-color: black;
+  color: white;
+  position: relative; /* normal akışta kalacak */
+  /* Üst bar sabit (50px). Alt navbar'ın hemen altında başlaması için margin-top kullanıyoruz */
+  margin-top: 50px;
+  width: 100%;
+  height: 45px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  margin-left: 50px; /* soldaki yazıyı biraz sağa taşı */
+}
+
+.nav-items {
+  display: flex;
+  gap: 35px; /* menü itemleri arası boşluk */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  margin-left: 200px;
+}
+
+.nav-items li a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-items li a:hover {
+  color: var(--color-primary);
+}
+
+.nav-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 1.2rem;
+  margin-right: 50px; /* sağdaki ikonları biraz sola taşı */
+}
+
+.nav-icons a {
+  color: var(--color-text);
+  transition: color 0.3s;
+}
+
+
+
+.coffee-quiz {
+  margin-left: 100px; /* sol boşluğu kaldırıldı: alt navbar kenara dayalı olsun */
+  background-color: var(--color-primary);
+  color: white !important;  /* diğer linklerden ayırmak için */
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  border-radius: 1px;
+  border: 1px solid #ffffff; ;
+}
+
+/* Coffe images bölgesindeki resim (daha küçük olan) */
+.Coffe-images {
+  width: 100%;
+  height: 700px;        /* gösterilecek alan yüksekliği */
+  overflow: hidden;      /* taşanı kes */
+  position: relative;
+  border-bottom: 4px solid black;
+  position: relative;
+}
+
+.cofe-img {
+  width: 100%;
+  height: auto;          /* oranı bozmadan genişlik */
+  object-fit: cover;     /* container’ı kapla */
+  object-position: top;  /* üst kısmı göster, alt kesilir */
+}
+.coffe-text {
+  position: absolute;   /* resmin üstüne gelmesi için */
+  top: 30%;             /* dikey ortala */
+  left: 28%;            /* yatay ortala */
+  transform: translate(-50%, -50%); /* tam ortalama */
+  color: white;
+  font-size: 1.5rem;
+  text-align: center;
+  z-index: 2;           /* resmin üstünde */
+  font-family: "STC-Mexilend", serif;
+}
+.cofe-btn p{
+    font-family: "GT Flexa", sans-serif
+;
+}
+
+.cofe-btn{
+   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 1px;
+  background: #4e4f50;
+  font-family: "STC-Mexiland",serif;
+  box-shadow: 0px 6px 24px 0px rgba(85, 83, 83, 0.2);
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  left:  30%;
+  top: 30%;
+  
+}
+.cofe-btn:after {
+  content: " ";
+  width: 0%;
+  height: 100%;
+  background: #ffffff;
+  position: absolute;
+  transition: all 0.4s ease-in-out;
+  right: 0;
+}
+
+.cofe-btn:hover::after {
+  right: auto;
+  left: 0;
+  width: 100%;
+}
+
+.cofe-btn span {
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  padding: 18px 25px;
+  color: #fff;
+  font-size: 1.125em;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  z-index: 30;
+  transition: all 0.3s ease-in-out;
+}
+
+.cofe-btn:hover span {
+  color: #000000;
+  animation: scaleUp 0.3s ease-in-out;
+}
+
+@keyframes scaleUp {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+.card-part {
+  display: flex;
+  justify-content: center;
+  gap: 160px;
+  margin: 95px 0;
+  width: 100%;
+  height: 100%;
+  
+
+}
+
+.card-item {
+  font-family: 'Windsor BT', serif;
+  font-weight: 400;
+  font-style: normal;
+  text-align: left;
+  overflow: hidden;
+
+}
+
+.card-item p {
+  font-size: 1.5rem;
+  margin-top: 20px;
+}
+
+.card-item img {
+  width: 400px;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 1px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  filter: contrast(120%) brightness(90%) saturate(110%);
+  border: 0.1px solid #ddd;
+  border-radius: 10px;
+  transition: all 0.4s ease; 
+}
+
+
+
+
+.card-item img:hover {
+   transform: scale(1.1);
+border-radius: 70% 70% 10% 10% / 60% 60% 10% 10%;}
+
+
+
+.card-item strong{
+  font-size: 2rem;
+}
+
+
+.arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; /* yazı ile ok arası boşluk */
+  color: #000000; /* yazı rengi */
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  border-bottom: 1px solid black; /* alt çizgi */
+  padding-bottom: 3px;
+  transition: all 0.3s ease;
+  width: fit-content;
+}
+
+.arrow-btn span {
+  font-size: 30px; /* ok büyüklüğü */
+  transition: transform 0.3s ease;
+}
+
+.arrow-btn:hover {
+  color: black; /* hoverda yazı beyaz olsun */
+  border-bottom-color: black;
+  transform: translateX(3px);
+}
+
+.arrow-btn:hover span {
+  transform: translateX(5px); /* oku kaydır */
+}
+
+.Coffe-images .ust-resim {
+  position: absolute;
+  top: 50%;   /* dikey ortala */
+  left: 75%;  /* yatay ortala */
+  transform: translate(-50%, -50%);
+  display: block;
+  z-index: 10; /* arka planın üstüne çıkar */
+}
+
+.Coffe-images .ust-resim img {
+  width: 1200px;  /* istediğin boyut */
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.coffe-text-two {
+  position: absolute;   /* resmin üstüne gelmesi için */
+  top: 30%;             /* dikey ortala */
+  left: 28%;            /* yatay ortala */
+  transform: translate(-50%, -50%); /* tam ortalama */
+  color: white;
+  font-size: 1.5rem;
+  text-align: left;
+  z-index: 2;           /* resmin üstünde */
+  font-family: "STC-Mexilend", serif;
+}
+
+.cofe-btn-two p{
+    font-family: "GT Flexa", sans-serif;
+
+}
+
+.cofe-btn-two{
+   display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  width: fit-content;
+  padding-left: 25px;
+  border-radius: 1px;
+  background: #4e4f50;
+  box-shadow: 0px 6px 24px rgba(85,83,83,0.2);
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  text-align: left;
+  
+}
+.cofe-btn-two:after {
+  content: " ";
+  width: 0%;
+  height: 100%;
+  background: #ffffff;
+  position: absolute;
+  transition: all 0.4s ease-in-out;
+  right: 0;
+}
+
+.cofe-btn-two:hover::after {
+  right: auto;
+  left: 0;
+  width: 100%;
+}
+
+.cofe-btn-two span {
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  padding: 18px 25px;
+  color: #fff;
+  font-size: 1.125em;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  z-index: 30;
+  transition: all 0.3s ease-in-out;
+}
+
+.cofe-btn-two:hover span {
+  color: #000000;
+  animation: scaleUp 0.3s ease-in-out;
+}
+
+@keyframes scaleUp {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.Featured-Products {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.Featured-Products h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+.products-container {
+  display: flex;
+  justify-content: center; /* ürünleri yatayda ortala */
+  gap: 40px;              /* ürünler arası boşluk */
+  flex-wrap: wrap;        /* ekran küçüldüğünde alt satıra düşsün */
+}
+
+/* Ürün kart container */
+.product-card {
+  font-family: 'Roboto', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 250px;
+  background-color: #f5f5f5; /* isteğe bağlı hafif arka plan */
+  padding: 15px;
+  border-radius: 8px; /* modern köşeler */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* hafif gölge */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-card h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.2rem;
+  font-family: 'Poppins', sans-serif;
+  
+}
+
+.product-card p {
+  margin-bottom: 20px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+}
+
+/* Modern full-width buton */
+.buy-btn {
+  font-family: 'Poppins', sans-serif;
+  width: 100%; /* div kadar geniş */
+  background-color: black;
+  color: white;
+  border: none;
+  padding: 12px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 5px; /* modern hafif köşe */
+  cursor: pointer;
+  text-transform: uppercase; /* modern görünüm için */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.buy-btn:hover {
+  background-color: #333; /* hover koyuluk efekti */
+  transform: translateY(-2px);
+}
